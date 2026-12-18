@@ -1,0 +1,69 @@
+{
+  "name": "dsh-balance-readout",
+  "version": "0.6.0",
+  "displayName": "DSH Balance Readout",
+  "description": "DeepSeek Harness 插件：输入框下方显示 DeepSeek 余额、本对话消耗估算，以及 WorkBuddy 积分与消耗。",
+  "license": "MIT",
+  "author": "factorizations",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/factorizations/dsh-balance-meter.git"
+  },
+  "homepage": "https://github.com/factorizations/dsh-balance-meter#readme",
+  "bugs": {
+    "url": "https://github.com/factorizations/dsh-balance-meter/issues"
+  },
+  "private": false,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "tools",
+    "README.md"
+  ],
+  "scripts": {
+    "verify": "node tools/verify.mjs",
+    "smoke": "node tools/render-smoke.mjs",
+    "check:tables": "node tools/check-tables.mjs",
+    "test": "node tools/verify.mjs && node tools/render-smoke.mjs && node tools/check-tables.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "meta": {
+    "title": "余额显示",
+    "description": "输入框下方显示剩余余额与本对话消耗金额；选用 WorkBuddy 模型时另有两枚积分读数，每枚胶囊都可点开查看明细。"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "balance",
+    "usage",
+    "workbuddy",
+    "credits"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}
