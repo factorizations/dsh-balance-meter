@@ -1,0 +1,8 @@
+# 依赖与本地临时文件
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# 发布产物：可以用 npm pack 重新生成，不入库（历史 tgz 仍在磁盘上）
+dist/*.tgz
