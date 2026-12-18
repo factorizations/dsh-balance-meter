@@ -1,0 +1,7 @@
+# dsh-balance-readout 的 profile 行。
+#
+# host 半是一个空的 apply —— 真正的工作在浏览器半（读 account Remote 的余额、读会话投影里的
+# token 用量，再按官网单价换算）。这一行只是让 Loader 有一个可寻址的 host 行。
+- insert:
+    - id: balance-meter
+      name: 'dsh-balance-readout'
